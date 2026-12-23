@@ -1,16 +1,14 @@
 local lazy = require("lazy")
 
 local plugins = {
-	"tpope/vim-commentary",
-	"tpope/vim-vinegar",
 	"tpope/vim-surround",
 	"tpope/vim-fugitive",
-	"benmills/vimux",
+	"preservim/vimux",
 	"vim-test/vim-test",
-	"onsails/lspkind-nvim",
 	{
 		"ellisonleao/gruvbox.nvim",
 		lazy = Config.theme ~= "gruvbox",
+		priority = 1000,
 		config = function()
 			require("config.theme.gruvbox")
 		end
@@ -18,12 +16,15 @@ local plugins = {
 	{
 		"folke/tokyonight.nvim",
 		lazy = Config.theme ~= "tokyonight",
+		priority = 1000,
 		config = function()
 			require("config.theme.tokyonight")
 		end
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
+		build = ":TSUpdate",
 		config = function()
 			require("config.nvim-treesitter")
 		end
@@ -46,15 +47,9 @@ local plugins = {
 		"hrsh7th/nvim-cmp",
 		dependencies = {
 			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-nvim-lsp-signature-help",
-			"hrsh7th/cmp-nvim-lua",
 			"hrsh7th/cmp-buffer",
 			"hrsh7th/cmp-path",
-			"hrsh7th/cmp-cmdline",
-			"hrsh7th/cmp-vsnip",
-			"hrsh7th/vim-vsnip",
-			"L3MON4D3/LuaSnip",
-			dependencies = { "rafamadriz/friendly-snippets" },
+			{ "L3MON4D3/LuaSnip", dependencies = { "rafamadriz/friendly-snippets" } },
 			"saadparwaiz1/cmp_luasnip"
 		},
 		config = function()
@@ -64,20 +59,20 @@ local plugins = {
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
-			"williamboman/mason-lspconfig.nvim"
+			"mason-org/mason-lspconfig.nvim"
 		},
 		config = function()
 			require("config.lsp")
 		end
 	},
 	{
-		"williamboman/mason-lspconfig.nvim",
+		"mason-org/mason-lspconfig.nvim",
 		dependencies = {
-			"mason.nvim"
+			"mason-org/mason.nvim"
 		}
 	},
 	{
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		build = function()
 			pcall(function()
 				require("mason-registry").refresh()
@@ -85,10 +80,10 @@ local plugins = {
 		end
 	},
 	{
-		"epwalsh/obsidian.nvim",
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-		},
+		"obsidian-nvim/obsidian.nvim",
+		version = "*",
+		ft = "markdown",
+		cmd = "Obsidian",
 		config = function()
 			require("config.obsidian")
 		end
@@ -101,4 +96,4 @@ local plugins = {
 	}
 }
 
-lazy.setup(plugins, opts)
+lazy.setup(plugins, { rocks = { enabled = false } })

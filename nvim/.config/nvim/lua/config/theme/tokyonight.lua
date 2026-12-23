@@ -11,9 +11,7 @@ require("tokyonight").setup({
     sidebars = "dark",
     floats = "dark",
   },
-  sidebars = { "qf", "NvimTree", "terminal", "help" },
   day_brightness = 0.3,
-  hide_inactive_statusline = false,
   dim_inactive = true,
   lualine_bold = true,
 })

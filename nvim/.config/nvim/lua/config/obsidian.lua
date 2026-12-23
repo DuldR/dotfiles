@@ -1,7 +1,5 @@
 require("obsidian").setup({
-	version = "*", -- recommended, use latest release instead of latest commit
-	lazy = true,
-	ft = "markdown",
+	legacy_commands = false,
 	workspaces = {
 		{
 			name = "personal",
@@ -22,6 +20,7 @@ require("obsidian").setup({
 				suffix = suffix .. string.char(math.random(65, 90))
 			end
 		end
-		return tostring(os.date("%Y-%m-%d-%H:%M")) .. "-" .. suffix
+		-- No ":" in the time: obsidian.nvim and the Obsidian app reject it in file names.
+		return tostring(os.date("%Y-%m-%d-%H%M")) .. "-" .. suffix
 	end
 })

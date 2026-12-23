@@ -1,6 +1,17 @@
+-- Neovim falls back to ./?.lua and ./?.so for modules missing from
+-- the runtimepath, so nvim in a cloned repo could run its code.
+-- https://github.com/neovim/neovim/issues/38966
+local function drop_cwd(paths)
+	return vim.iter(vim.split(paths, ";"))
+		:filter(function(p) return not vim.startswith(p, "./") end)
+		:join(";")
+end
+package.path = drop_cwd(package.path)
+package.cpath = drop_cwd(package.cpath)
+
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -52,7 +63,8 @@ vim.keymap.set("n", "<leader>E", ":e#<CR>")
 vim.keymap.set("n", "<leader>src", ":%s///gc<Left><Left><Left><Left>")
 vim.keymap.set("v", "<leader>srv", ":s///gc<Left><Left><Left><Left>")
 vim.keymap.set("n", "<leader>r", ":set relativenumber!<CR>")
-vim.keymap.set("n", "<leader>ob", ":ObsidianNew")
+vim.keymap.set("n", "<leader>ob", ":Obsidian new")
+vim.keymap.set("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
 vim.keymap.set("n", "q", "<Nop>")
 vim.keymap.set("n", "Q", "<Nop>")
 vim.g['test#strategy'] = 'vimux'
