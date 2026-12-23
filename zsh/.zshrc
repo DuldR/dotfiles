@@ -23,7 +23,6 @@ export PATH="$ASDF_DATA_DIR/shims:$PATH"
 export PATH="$PATH:/opt/nvim-linux64/bin"
 export PATH="$DENO_INSTALL/bin:$PATH"
 export PATH="$PATH:$HOME/.cargo/bin"
-export PATH="/Users/gnjulaka/.devcontainers/bin:$PATH"
 export PATH="$PATH:"/usr/local/lib/node_modules/node/bin"";
 export PATH=$PATH:~/.local/bin
 
